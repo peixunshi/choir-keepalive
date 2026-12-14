@@ -1,0 +1,16 @@
+name: keepalive
+on:
+  schedule:
+    - cron: '*/8 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 90 https://choir-management-7eyf.onrender.com/login || true)
+          echo "ping http_code=$code"
